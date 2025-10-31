@@ -33,8 +33,13 @@ public class StudentController {
     }
 
     @DeleteMapping("/id/{myId}")
-    public void deleteStudentById(@PathVariable Integer myId) {
-        studentRepository.deleteById(myId);
+    public String deleteStudentById(@PathVariable Integer myId) {
+        if(studentRepository.existsById(myId)){
+            studentRepository.deleteById(myId);
+            return "Deleted!";
+        }else{
+            return "Record doesn't exist!";
+        }
     }
 
     @PutMapping("/id/{myId}")
